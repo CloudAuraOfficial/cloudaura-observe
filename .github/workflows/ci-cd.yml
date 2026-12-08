@@ -45,7 +45,7 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            cd ~/cloudaura-observe
+            cd ~/cloudaura/cloudaura-observe
             git pull origin main
             docker compose up -d
 
