@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana:11.4.0
+    image: grafana/grafana:12.4.17
     container_name: observe-grafana
     mem_limit: 512m
     # host netmode + loopback bind: the host drops bridge->host-IP traffic (found

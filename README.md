@@ -35,7 +35,7 @@ Grafana will be available at port 3000 with datasources and dashboards auto-prov
 | Container | Image | Port | Purpose |
 |-----------|-------|------|---------|
 | `observe-prometheus` | `prom/prometheus:v2.51.2` | 9090 (host network) | Metrics collection, alerting rules, 30-day retention |
-| `observe-grafana` | `grafana/grafana:11.4.0` | 3000 | Dashboards and visualization |
+| `observe-grafana` | `grafana/grafana:12.4.17` | 3000 | Dashboards and visualization |
 | `observe-node-exporter` | `prom/node-exporter:v1.8.1` | 9100 | Host CPU, memory, disk, network metrics |
 | `observe-langfuse` | `langfuse/langfuse:2` | 3001 | LLM observability — traces, costs, quality scoring |
 | `observe-langfuse-db` | `postgres:16-alpine` | 5433 | Langfuse data store |
@@ -95,7 +95,7 @@ Grafana ships with four pre-provisioned dashboards:
 ## Tech Stack
 
 - **Metrics:** Prometheus v2.51.2 (host network mode, 30-day TSDB retention)
-- **Visualization:** Grafana 11.4.0 (authenticated access only — anonymous auth disabled; auto-provisioned datasources and dashboards)
+- **Visualization:** Grafana 12.4.17 (authenticated access only — anonymous auth disabled; auto-provisioned datasources and dashboards)
 - **Host Metrics:** Node Exporter v1.8.1
 - **LLM Observability:** Langfuse 2 (self-hosted, backed by PostgreSQL 16)
 
