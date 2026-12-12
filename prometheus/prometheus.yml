@@ -24,19 +24,34 @@ scrape_configs:
   # P2 — cloudaura-slm: scrape removed 2026-10-09 (P2 built, not deployed; it kept ServiceDown
   # firing forever). Restore the job when P2 is deployed.
 
-  # P5 — cloudaura-voice: scrape removed 2026-10-31 (stack stopped by owner with docker compose
-  # stop). Restore the job when P5 is started again:
-  #   - job_name: "cloudaura-voice" · metrics_path: /metrics · target localhost:8005
-  #     labels project "P5" · service "cloudaura-voice" · stack "fastapi"
+  # P5 — cloudaura-voice (FastAPI); scrape restored 2026-12-12 (paused 10-31 to 12-09)
+  - job_name: "cloudaura-voice"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["localhost:8005"]
+        labels:
+          project: "P5"
+          service: "cloudaura-voice"
+          stack: "fastapi"
 
-  # P6 — aura-platform: scrape removed 2026-10-31 (stack stopped by owner with docker compose
-  # stop; volumes kept). Restore the job when P6 is started again:
-  #   - job_name: "aura-platform" · metrics_path: /metrics · target localhost:8006
-  #     labels project "P6" · service "aura-platform" · stack "dotnet"
+  # P6 — aura-platform API + Worker (.NET); scrape restored 2026-12-12 (paused 10-31 to 12-09)
+  - job_name: "aura-platform"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["localhost:8006"]
+        labels:
+          project: "P6"
+          service: "aura-platform"
+          stack: "dotnet"
 
-  # P6 — aura-platform Worker: scrape removed 2026-10-31 with the api job above. Restore:
-  #   - job_name: "aura-platform-worker" · metrics_path: /metrics · target localhost:9091
-  #     labels project "P6" · service "aura-worker" · stack "dotnet"
+  - job_name: "aura-platform-worker"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["localhost:9091"]
+        labels:
+          project: "P6"
+          service: "aura-worker"
+          stack: "dotnet"
 
   # Node metrics (host machine)
   - job_name: "node"
