@@ -1,6 +1,6 @@
 services:
   prometheus:
-    image: prom/prometheus:v2.51.2
+    image: prom/prometheus:v3.17.0
     container_name: observe-prometheus
     mem_limit: 512m
     network_mode: host
@@ -61,7 +61,7 @@ services:
     restart: unless-stopped
 
   node-exporter:
-    image: prom/node-exporter:v1.8.1
+    image: prom/node-exporter:v1.13.1
     container_name: observe-node-exporter
     mem_limit: 128m
     command:
@@ -118,13 +118,15 @@ services:
     restart: unless-stopped
 
   tempo:
-    image: grafana/tempo:2.7.2
+    image: grafana/tempo:2.10.11
     container_name: observe-tempo
     mem_limit: 512m
     command: ["-config.file=/etc/tempo.yaml"]
     volumes:
       - ./tempo/tempo.yaml:/etc/tempo.yaml:ro
       - tempo_data:/var/tempo
+      # distroless image has no wget: borrow the host static busybox (apt busybox-static)
+      - /usr/bin/busybox:/busybox:ro
     ports:
       - "127.0.0.1:3200:3200"
       - "127.0.0.1:4317:4317"
@@ -134,14 +136,14 @@ services:
       - "172.17.0.1:4317:4317"
       - "172.17.0.1:4318:4318"
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3200/ready"]
+      test: ["CMD", "/busybox", "wget", "--spider", "-q", "http://localhost:3200/ready"]
       interval: 15s
       timeout: 5s
       retries: 3
     restart: unless-stopped
 
   loki:
-    image: grafana/loki:3.3.0
+    image: grafana/loki:3.7.11
     container_name: observe-loki
     mem_limit: 512m
     command: ["-config.file=/etc/loki/loki-config.yaml"]
@@ -149,12 +151,14 @@ services:
     volumes:
       - ./loki/loki-config.yaml:/etc/loki/loki-config.yaml:ro
       - loki_data:/loki
+      # distroless image has no wget: borrow the host static busybox (apt busybox-static)
+      - /usr/bin/busybox:/busybox:ro
     ports:
       # loopback publish so host-net Grafana reaches it at 127.0.0.1:3100;
       # promtail reaches it via the bridge network as loki:3100
       - "127.0.0.1:3100:3100"
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3100/ready"]
+      test: ["CMD", "/busybox", "wget", "--spider", "-q", "http://localhost:3100/ready"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -162,7 +166,7 @@ services:
     restart: unless-stopped
 
   promtail:
-    image: grafana/promtail:3.3.0
+    image: grafana/promtail:3.6.11
     container_name: observe-promtail
     mem_limit: 128m
     command: ["-config.file=/etc/promtail/promtail-config.yaml"]
