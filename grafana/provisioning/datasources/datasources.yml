@@ -1,5 +1,10 @@
 apiVersion: 1
 
+# Loki removed 2026-12-14 (no dashboards used it); drop the provisioned row on restart
+deleteDatasources:
+  - name: Loki
+    orgId: 1
+
 datasources:
   - name: Prometheus
     type: prometheus
@@ -16,9 +21,3 @@ datasources:
     jsonData:
       nodeGraph:
         enabled: true
-
-  - name: Loki
-    type: loki
-    access: proxy
-    url: http://127.0.0.1:3100
-    editable: false
