@@ -75,6 +75,7 @@ services:
     restart: unless-stopped
 
   langfuse-db:
+    profiles: ["full"]  # 2026-12-15 slim observe: off by default; `docker compose --profile full up -d` restores
     image: postgres:16-alpine
     container_name: observe-langfuse-db
     mem_limit: 512m
@@ -94,6 +95,7 @@ services:
     restart: unless-stopped
 
   langfuse:
+    profiles: ["full"]  # 2026-12-15 slim observe: off by default; `docker compose --profile full up -d` restores
     image: langfuse/langfuse:2
     container_name: observe-langfuse
     mem_limit: 512m
@@ -118,6 +120,7 @@ services:
     restart: unless-stopped
 
   tempo:
+    profiles: ["full"]  # 2026-12-15 slim observe: off by default; `docker compose --profile full up -d` restores
     image: grafana/tempo:2.10.11
     container_name: observe-tempo
     mem_limit: 512m

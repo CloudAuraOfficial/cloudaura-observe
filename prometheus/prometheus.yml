@@ -6,20 +6,12 @@ rule_files:
   - "alerts.yml"
 
 scrape_configs:
+  # 2026-12-15 slim observe: P1 rag, P6 aura-platform(+worker) and the E05 bench faultsvc scrapes
+  # removed with their runtimes (retired; repos on GitHub). Restore the job if one is redeployed.
   # Prometheus self-monitoring
   - job_name: "prometheus"
     static_configs:
       - targets: ["localhost:9090"]
-
-  # P1 — cloudaura-rag (FastAPI)
-  - job_name: "cloudaura-rag"
-    metrics_path: /metrics
-    static_configs:
-      - targets: ["localhost:8001"]
-        labels:
-          project: "P1"
-          service: "cloudaura-rag"
-          stack: "fastapi"
 
   # P2 — cloudaura-slm: scrape removed 2026-10-09 (P2 built, not deployed; it kept ServiceDown
   # firing forever). Restore the job when P2 is deployed.
@@ -34,36 +26,7 @@ scrape_configs:
           service: "cloudaura-voice"
           stack: "fastapi"
 
-  # P6 — aura-platform API + Worker (.NET); scrape restored 2026-12-12 (paused 10-31 to 12-09)
-  - job_name: "aura-platform"
-    metrics_path: /metrics
-    static_configs:
-      - targets: ["localhost:8006"]
-        labels:
-          project: "P6"
-          service: "aura-platform"
-          stack: "dotnet"
-
-  - job_name: "aura-platform-worker"
-    metrics_path: /metrics
-    static_configs:
-      - targets: ["localhost:9091"]
-        labels:
-          project: "P6"
-          service: "aura-worker"
-          stack: "dotnet"
-
   # Node metrics (host machine)
   - job_name: "node"
     static_configs:
       - targets: ["localhost:9100"]
-
-  # E05 bench — fault-injection target (bench only, loopback)
-  - job_name: "bench-faultsvc"
-    metrics_path: /metrics
-    static_configs:
-      - targets: ["localhost:8019"]
-        labels:
-          project: "E05"
-          service: "faultsvc"
-          stack: "bench"
